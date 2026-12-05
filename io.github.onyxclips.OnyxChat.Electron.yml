@@ -1,0 +1,35 @@
+
+app-id: io.github.onyxclips.OnyxChat.Electron
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '26.08'
+command: onyx-chat
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=~/.config/autostart:create
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.portal.ScreenCast
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: onyx-chat
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/opt/onyx/app
+      - mkdir -p /app/opt/onyx/electron-dist
+      - cp main.js package.json /app/opt/onyx/app/
+      - cp -a node_modules/electron/dist/. /app/opt/onyx/electron-dist/
+      - install -Dm755 onyx-chat.sh /app/bin/onyx-chat
+      - install -Dm644 io.github.onyxclips.OnyxChat.Electron.desktop /app/share/applications/io.github.onyxclips.OnyxChat.Electron.desktop
+      - install -Dm644 icons/onyx.svg /app/share/icons/hicolor/scalable/apps/io.github.onyxclips.OnyxChat.Electron.svg
+      - install -Dm644 metainfo/io.github.onyxclips.OnyxChat.Electron.metainfo.xml /app/share/metainfo/io.github.onyxclips.OnyxChat.Electron.metainfo.xml
+    sources:
+      - type: dir
+        path: .

@@ -1,0 +1,7 @@
+node_modules/
+build-dir/
+.flatpak-builder/
+repo/
+*.flatpak
+*.log
+main.js.backup
