@@ -13,10 +13,12 @@ finish-args:
   - --socket=fallback-x11
   - --socket=pulseaudio
   - --device=dri
-  - --filesystem=~/.config/autostart:create
+  - --filesystem=xdg-config/autostart:create
   - --talk-name=org.freedesktop.portal.Desktop
   - --talk-name=org.freedesktop.portal.ScreenCast
   - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.StatusNotifierWatcher
 
 modules:
   - name: onyx-chat
@@ -25,6 +27,7 @@ modules:
       - mkdir -p /app/opt/onyx/app
       - mkdir -p /app/opt/onyx/electron-dist
       - cp main.js package.json /app/opt/onyx/app/
+      - install -Dm644 icons/onyx-tray.png /app/opt/onyx/app/onyx-tray.png
       - cp -a node_modules/electron/dist/. /app/opt/onyx/electron-dist/
       - install -Dm755 onyx-chat.sh /app/bin/onyx-chat
       - install -Dm644 io.github.onyxclips.OnyxChat.Electron.desktop /app/share/applications/io.github.onyxclips.OnyxChat.Electron.desktop

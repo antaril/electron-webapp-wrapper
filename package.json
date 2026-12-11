@@ -1,15 +1,21 @@
 {
   "name": "onyx-electron",
   "version": "1.0.0",
-  "description": "",
+  "description": "Unofficial ONYX Chat desktop wrapper for Linux",
   "main": "main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "electron ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "onyx",
+    "onyx-chat",
+    "electron",
+    "linux",
+    "flatpak"
+  ],
+  "author": "Antaril",
+  "license": "UNLICENSED",
   "type": "commonjs",
   "devDependencies": {
     "electron": "^45.6.1"

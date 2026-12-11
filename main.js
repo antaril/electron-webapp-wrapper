@@ -15,9 +15,10 @@ const os = require('os');
 const ONYX_URL = 'https://onyx-clips.de/panel';
 const TRUSTED_ORIGIN = 'https://onyx-clips.de';
 const APP_ID = 'io.github.onyxclips.OnyxChat.Electron';
+const CONFIG_HOME = path.join(os.homedir(), '.config');
+
 const AUTOSTART_FILE = path.join(
-  os.homedir(),
-  '.config',
+  CONFIG_HOME,
   'autostart',
   `${APP_ID}.desktop`
 );
@@ -71,7 +72,9 @@ Comment=ONYX Chat automatisch starten
 Exec=flatpak run${hiddenOption} ${APP_ID}
 Icon=${APP_ID}
 Terminal=false
+StartupNotify=false
 X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
 `;
 
   fs.writeFileSync(AUTOSTART_FILE, desktopFile);
@@ -92,19 +95,8 @@ function showWindow() {
 }
 
 function createTray() {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"
-         viewBox="0 0 64 64">
-      <rect x="5" y="5" width="54" height="54" rx="13"
-            fill="#171717"/>
-      <path d="M32 12 L51 32 L32 52 L13 32 Z"
-            fill="none" stroke="#ffffff" stroke-width="5"/>
-      <circle cx="32" cy="32" r="6" fill="#ffffff"/>
-    </svg>
-  `;
-
-  const icon = nativeImage.createFromDataURL(
-    'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')
+  const icon = nativeImage.createFromPath(
+    path.join(__dirname, 'onyx-tray.png')
   );
 
   tray = new Tray(icon);
@@ -126,7 +118,7 @@ function updateTrayMenu() {
     },
     { type: 'separator' },
     {
-      label: 'Mit Debian starten',
+      label: 'Mit dem System starten',
       type: 'checkbox',
       checked: settings.autostart,
       click: (item) => {

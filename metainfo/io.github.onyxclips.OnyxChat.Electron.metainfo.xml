@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.onyxclips.OnyxChat.Electron</id>
+  <name>ONYX Chat</name>
+  <summary>Unofficial ONYX Chat desktop wrapper for Linux</summary>
+
+  <description>
+    <p>
+      An unofficial Linux desktop application providing a desktop
+      wrapper for ONYX Chat, developed and maintained independently
+      by Antaril.
+    </p>
+    <p>
+      This project is not affiliated with, endorsed by, or officially
+      supported by ONYX Clips. ONYX and related trademarks belong
+      to their respective owners.
+    </p>
+  </description>
+
+  <developer>
+    <name>Antaril</name>
+  </developer>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+
+  <url type="homepage">https://onyx-clips.de</url>
+  <launchable type="desktop-id">io.github.onyxclips.OnyxChat.Electron.desktop</launchable>
+</component>

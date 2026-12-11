@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=ONYX Chat
+Comment=ONYX Chat Desktop
+Exec=onyx-chat
+Icon=io.github.onyxclips.OnyxChat.Electron
+Terminal=false
+Type=Application
+Categories=Network;Chat;
+StartupWMClass=onyx-chat
